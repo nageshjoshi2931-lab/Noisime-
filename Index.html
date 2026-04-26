@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Noisime AI Business Hub</title>
+  <style>
+    body { font-family: Arial; margin: 0; }
+    header { background: #0a2540; color: white; padding: 20px; text-align: center; }
+    section { padding: 40px; }
+    .btn { background: #ff4d4d; color: white; padding: 10px 20px; text-decoration: none; border-radius: 5px; }
+    .services div { margin: 15px 0; }
+    footer { background: #0a2540; color: white; text-align: center; padding: 10px; }
+
+    .whatsapp {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #25D366;
+      color: white;
+      padding: 15px 20px;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: bold;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    }
+
+    .chatbox {
+      position: fixed;
+      bottom: 80px;
+      right: 20px;
+      width: 270px;
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+      display: none;
+      padding: 15px;
+    }
+
+    .chatbox button {
+      width: 100%;
+      margin-top: 5px;
+      padding: 8px;
+      border: none;
+      background: #0a2540;
+      color: white;
+      border-radius: 5px;
+    }
+
+    .pay-btn {
+      background: green;
+      color: white;
+      padding: 12px 20px;
+      border: none;
+      border-radius: 5px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Noisime AI Business Hub</h1>
+  <p>Website + WhatsApp AI + Ads = Business Growth</p>
+  <a href="#contact" class="btn">Start Now</a>
+</header>
+
+<section>
+  <h2>Our Services</h2>
+  <div class="services">
+    <div>✔ Website Development</div>
+    <div>✔ AI WhatsApp Chatbot</div>
+    <div>✔ Facebook & Google Ads</div>
+    <div>✔ Content Creation</div>
+  </div>
+</section>
+
+<section>
+  <h2>Pricing</h2>
+  <p>Basic - ₹4,999</p>
+  <p>Pro - ₹9,999</p>
+  <p>Premium - ₹19,999</p>
+
+  <br>
+  <button class="pay-btn" onclick="payNow()">Pay ₹9,999</button>
+</section>
+
+<section id="contact">
+  <h2>Contact Us</h2>
+  <p>WhatsApp: 6260562125</p>
+</section>
+
+<!-- Chatbox -->
+<div class="chatbox" id="chatbox">
+  <p><b>Hi 👋 Welcome!</b></p>
+  <p>Select your need:</p>
+  <button onclick="sendMsg('Hi, I want a Website. Please share details.')">Website Banwana hai</button>
+  <button onclick="sendMsg('Hi, I need Leads for my business. Please guide me.')">Leads chahiye</button>
+  <button onclick="sendMsg('Hi, I want WhatsApp AI Chatbot for my business.')">AI Chatbot</button>
+  <button onclick="sendMsg('Hi, I want Full Business Automation system.')">Full Automation</button>
+</div>
+
+<!-- WhatsApp Button -->
+<a href="#" class="whatsapp" onclick="toggleChat()">Chat</a>
+
+<script>
+function toggleChat(){
+  var box = document.getElementById('chatbox');
+  box.style.display = box.style.display === 'block' ? 'none' : 'block';
+}
+
+function sendMsg(msg){
+  var url = "https://wa.me/916260562125?text=" + encodeURIComponent(msg);
+  window.open(url, '_blank');
+}
+
+function payNow(){
+  // Replace below link with your Razorpay payment link
+  window.open("https://rzp.io/l/YOUR-LINK", '_blank');
+}
+</script>
+
+<footer>
+  <p>© 2026 Noisime AI Business Hub</p>
+</footer>
+
+</body>
+  </html>
+  
